@@ -6,7 +6,7 @@
 # Build fixlang
 #------------------------------------
 
-FROM pt9999/llvm:17.0.6-jammy AS fix_build
+FROM pt9999/llvm:22.1.8-jammy AS fix_build
 
 RUN apt-get update \
     && apt-get install -y \

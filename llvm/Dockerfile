@@ -5,7 +5,7 @@
 ################################################################################
 
 #----------------------------------------------
-# Create a docker image for llvm:17.0.6
+# Create a docker image for llvm:22.1.8
 #----------------------------------------------
 FROM ubuntu:jammy AS llvm
 
@@ -35,12 +35,10 @@ RUN curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf > /tmp/rustup-init
 
 RUN mkdir -p "$HOME/.local/share/llvm/" \
     && cd "$HOME/.local/share/llvm/" \
-    && curl -L https://github.com/llvm/llvm-project/releases/download/llvmorg-17.0.6/clang+llvm-17.0.6-x86_64-linux-gnu-ubuntu-22.04.tar.xz -sSf \
+    && curl -L https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/LLVM-22.1.8-Linux-X64.tar.xz -sSf \
        | tar Jxf - \
-    && ln -s clang+llvm-17.0.6-x86_64-linux-gnu-ubuntu-22.04 17.0.6
+    && ln -s LLVM-22.1.8-Linux-X64 22.1.8
 
-ENV LLVM_SYS_170_PREFIX="$HOME/.local/share/llvm/17.0.6"
+ENV LLVM_SYS_221_PREFIX="$HOME/.local/share/llvm/22.1.8"
 
-RUN ls -l $LLVM_SYS_170_PREFIX
-
-
+RUN ls -l $LLVM_SYS_221_PREFIX
