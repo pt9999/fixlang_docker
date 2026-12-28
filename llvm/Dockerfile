@@ -1,11 +1,11 @@
 ################################################################################
-# Dockerfile for llvm:17.0.6
+# Dockerfile for llvm:23.1.8
 #
 # based on https://github.com/dolph/docker-image-ubuntu-rust/blob/master/docker/Dockerfile
 ################################################################################
 
 #----------------------------------------------
-# Create a docker image for llvm:22.1.8
+# Create a docker image for llvm:23.1.8
 #----------------------------------------------
 FROM ubuntu:jammy AS llvm
 
@@ -35,10 +35,10 @@ RUN curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf > /tmp/rustup-init
 
 RUN mkdir -p "$HOME/.local/share/llvm/" \
     && cd "$HOME/.local/share/llvm/" \
-    && curl -L https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/LLVM-22.1.8-Linux-X64.tar.xz -sSf \
+    && curl -L https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/LLVM-23.1.8-Linux-X64.tar.xz -sSf \
        | tar Jxf - \
-    && ln -s LLVM-22.1.8-Linux-X64 22.1.8
+    && ln -s LLVM-23.1.8-Linux-X64 23.1.8
 
-ENV LLVM_SYS_221_PREFIX="$HOME/.local/share/llvm/22.1.8"
+ENV LLVM_SYS_231_PREFIX="$HOME/.local/share/llvm/23.1.8"
 
-RUN ls -l $LLVM_SYS_221_PREFIX
+RUN ls -l $LLVM_SYS_231_PREFIX

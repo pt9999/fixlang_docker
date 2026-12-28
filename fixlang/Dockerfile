@@ -6,7 +6,7 @@
 # Build fixlang
 #------------------------------------
 
-FROM pt9999/llvm:22.1.8-jammy AS fix_build
+FROM pt9999/llvm:23.1.8-jammy AS fix_build
 
 RUN apt-get update \
     && apt-get install -y \
@@ -27,7 +27,7 @@ RUN git clone https://github.com/tttmmmyyyy/fixlang.git
 RUN cd fixlang && cargo install --locked --path .
 
 #------------------------------------
-# Create a docker image for fixlang 
+# Create a docker image for fixlang
 #------------------------------------
 FROM ubuntu:jammy AS fixlang
 

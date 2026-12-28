@@ -36,7 +36,7 @@ jobs:
         with:
           images: pt9999/llvm
           tags: |
-            type=raw,value=22.1.8-jammy,enable={{is_default_branch}}
+            type=raw,value=23.1.8-jammy,enable={{is_default_branch}}
 
       - name: Build and push Docker image (llvm)
         uses: docker/build-push-action@v5
